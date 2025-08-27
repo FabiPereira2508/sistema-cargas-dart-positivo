@@ -1,0 +1,165 @@
+void main() {
+  // Criando uma CargaContainer com o construtor padrão
+  CargaContainer container = CargaContainer("CTNR-001", 12.5, "Equipamentos industriais");
+
+  // Criando uma CargaGranelSolido com o construtor nomeado registroParcial
+  CargaGranelSolido granelSolido = CargaGranelSolido.registroParcial(
+    identificador: "GRSL-002",
+    descricao: "Minério de ferro",
+  );
+
+  // Atualizando o peso da carga de granel sólido
+  granelSolido.registrarPeso(30.0);
+
+  // Tentando atribuir um peso negativo
+  granelSolido.pesoToneladas = 10.0; // Setter deve impedir
+
+  // Exibindo os dados de todas as cargas
+  container.exibirDados();
+  print(""); // Espaço entre cargas
+  granelSolido.exibirDados();
+}
+
+// =========================
+// Classe CargaContainer
+// =========================
+
+class CargaContainer {
+  String _identificador;
+  double _pesoToneladas;
+  String _descricao;
+
+  // Construtor padrão
+  CargaContainer(this._identificador, this._pesoToneladas, this._descricao);
+
+  // Construtor nomeado
+  CargaContainer.registroParcial({
+    required String identificador,
+    required String descricao,
+  })  : _identificador = identificador,
+        _descricao = descricao,
+        _pesoToneladas = 0.0;
+
+  // Getters
+  String get identificador => _identificador;
+  double get pesoToneladas => _pesoToneladas;
+  String get descricao => _descricao;
+
+  // Setter com validação
+  set pesoToneladas(double novoPeso) {
+    if (novoPeso >= 0) {
+      _pesoToneladas = novoPeso;
+    } else {
+      print("Erro: o peso não pode ser negativo.");
+    }
+  }
+
+  // Método registrarPeso
+  void registrarPeso(double peso) {
+    if (peso > 0) {
+      _pesoToneladas = peso;
+    } else {
+      print("Erro: peso inválido. O valor deve ser positivo.");
+    }
+  }
+
+  // Método exibirDados
+  void exibirDados() {
+    print("Tipo de Carga: Container");
+    print("ID: $_identificador");
+    print("Peso: $_pesoToneladas toneladas");
+    print("Descrição: $_descricao");
+  }
+}
+
+// =========================
+// Classe CargaGranelSolido
+// =========================
+
+class CargaGranelSolido {
+  String _identificador;
+  double _pesoToneladas;
+  String _descricao;
+
+  CargaGranelSolido(this._identificador, this._pesoToneladas, this._descricao);
+
+  CargaGranelSolido.registroParcial({
+    required String identificador,
+    required String descricao,
+  })  : _identificador = identificador,
+        _descricao = descricao,
+        _pesoToneladas = 0.0;
+
+  String get identificador => _identificador;
+  double get pesoToneladas => _pesoToneladas;
+  String get descricao => _descricao;
+
+  set pesoToneladas(double novoPeso) {
+    if (novoPeso >= 0) {
+      _pesoToneladas = novoPeso;
+    } else {
+      print("Erro: o peso não pode ser negativo.");
+    }
+  }
+
+  void registrarPeso(double peso) {
+    if (peso > 0) {
+      _pesoToneladas = peso;
+    } else {
+      print("Erro: peso inválido. O valor deve ser positivo.");
+    }
+  }
+
+  void exibirDados() {
+    print("Tipo de Carga: Granel Sólido");
+    print("ID: $_identificador");
+    print("Peso: $_pesoToneladas toneladas");
+    print("Descrição: $_descricao");
+  }
+}
+
+// =========================
+// Classe CargaGranelLiquido
+// =========================
+
+class CargaGranelLiquido {
+  String _identificador;
+  double _pesoToneladas;
+  String _descricao;
+
+  CargaGranelLiquido(this._identificador, this._pesoToneladas, this._descricao);
+
+  CargaGranelLiquido.registroParcial({
+    required String identificador,
+    required String descricao,
+  })  : _identificador = identificador,
+        _descricao = descricao,
+        _pesoToneladas = 0.0;
+
+  String get identificador => _identificador;
+  double get pesoToneladas => _pesoToneladas;
+  String get descricao => _descricao;
+
+  set pesoToneladas(double novoPeso) {
+    if (novoPeso >= 0) {
+      _pesoToneladas = novoPeso;
+    } else {
+      print("Erro: o peso não pode ser negativo.");
+    }
+  }
+
+  void registrarPeso(double peso) {
+    if (peso > 0) {
+      _pesoToneladas = peso;
+    } else {
+      print("Erro: peso inválido. O valor deve ser positivo.");
+    }
+  }
+
+  void exibirDados() {
+    print("Tipo de Carga: Granel Líquido");
+    print("ID: $_identificador");
+    print("Peso: $_pesoToneladas toneladas");
+    print("Descrição: $_descricao");
+  }
+}
